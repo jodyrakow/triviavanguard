@@ -1856,7 +1856,7 @@ export default function ScoringMode({
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: showGridAnswers ? "flex-start" : "center", gap: ".55rem", whiteSpace: "nowrap", minWidth: showGridAnswers ? "max-content" : "100%" }}>
                     <strong style={{ flexShrink: 0 }}>{q.order}</strong>
-                    {showGridAnswers && q.answer && <span style={{ fontSize: ".85rem", fontWeight: 400, color: theme.dark, whiteSpace: "nowrap" }}>{q.answer}</span>}
+                    {showGridAnswers && q.answer && <span title={q.answer} style={{ display: "block", maxWidth: "30ch", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", overscrollBehaviorX: "contain", fontSize: ".85rem", fontWeight: 400, color: theme.dark, whiteSpace: "nowrap" }}>{q.answer}</span>}
                   </div>
                 </td>
 
