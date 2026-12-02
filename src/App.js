@@ -3081,7 +3081,7 @@ export default function App() {
   // ArrowRight/ArrowDown → forward  |  ArrowLeft → backward
   // ArrowUp → timer start/pause  |  Space → play/stop audio  |  i → toggle image
   useEffect(() => {
-    if (!navKeyboardEnabled) return;
+    if (!navKeyboardEnabled || scoringOpen) return;
     const handler = (e) => {
       const tag = e.target?.tagName;
       const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable;
@@ -3112,7 +3112,7 @@ export default function App() {
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [navKeyboardEnabled, navForward, navBackward, currentNavAudio, navAudioIndex, sharedAudioUrl, toggleAudio, playAudio, navCurrentItem, toggleNavImage]);
+  }, [navKeyboardEnabled, scoringOpen, navForward, navBackward, currentNavAudio, navAudioIndex, sharedAudioUrl, toggleAudio, playAudio, navCurrentItem, toggleNavImage]);
 
   const navGoTo = useCallback(() => {
     const input = navGoToInput.trim();
