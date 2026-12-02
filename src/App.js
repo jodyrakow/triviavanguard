@@ -1755,24 +1755,32 @@ export default function App() {
     return qs;
   }, [showBundle]);
 
-  // Show-wide solos / socials (used in MC context panel and results)
-  const showSolosData = useMemo(() => {
+  // Round-scoped questions for the host reference footer; results remain show-wide.
+  const hostRoundQuestions = useMemo(() => {
+    const ids = new Set((showBundle?.rounds || [])
+      .filter(r => Number(r.round) === Number(selectedRoundId))
+      .flatMap(r => (r.categories || []).flatMap(cat => (cat.questions || []).map(q => q.showQuestionId || q.id))));
+    return resultsAllQuestions.filter(q => ids.has(q.showQuestionId));
+  }, [showBundle, selectedRoundId, resultsAllQuestions]);
+
+  // Active-round solos / socials for the host reference footer
+  const hostRoundSolosData = useMemo(() => {
     const teams = composedCachedState?.teams || [];
     const grid = composedCachedState?.grid || {};
-    const result = computeSolosForRound(teams, resultsAllQuestions, grid);
+    const result = computeSolosForRound(teams, hostRoundQuestions, grid);
     return {
       count: result.count,
       teams: result.teams
         .map((t) => ({ teamName: t.teamName, display: `${t.teamName} (#${t.questionLabels.join(", #")})` }))
         .sort((a, b) => a.teamName.localeCompare(b.teamName)),
     };
-  }, [composedCachedState, resultsAllQuestions]);
+  }, [composedCachedState, hostRoundQuestions]);
 
-  const showSocialsData = useMemo(() => {
+  const hostRoundSocialsData = useMemo(() => {
     const teams = composedCachedState?.teams || [];
     const grid = composedCachedState?.grid || {};
-    return computeSocialsForRound(teams, resultsAllQuestions, grid);
-  }, [composedCachedState, resultsAllQuestions]);
+    return computeSocialsForRound(teams, hostRoundQuestions, grid);
+  }, [composedCachedState, hostRoundQuestions]);
 
   // Detect show-wide tiebreaker question
   const resultsTbQ = useMemo(() => {
@@ -4275,22 +4283,22 @@ export default function App() {
                       </div>
 
                       {/* Solos / Socials footer */}
-                      {(showSolosData.count > 0 || showSocialsData.count > 0) && (
+                      {(hostRoundSolosData.count > 0 || hostRoundSocialsData.count > 0) && (
                         <div style={{ borderTop: "1px solid rgba(255,255,255,0.15)", padding: ".3rem .5rem", flexShrink: 0, display: "flex", flexDirection: "column", gap: ".2rem" }}>
-                          {showSolosData.count > 0 && (
+                          {hostRoundSolosData.count > 0 && (
                             <div style={{ fontSize: "1rem", fontFamily: tokens.font.body, color: "#ccc" }}>
                               <span style={{ color: colors.accent, fontWeight: 700, marginRight: ".35rem" }}>
-                                {showSolosData.count} solo{showSolosData.count !== 1 ? "s" : ""}
+                                {hostRoundSolosData.count} solo{hostRoundSolosData.count !== 1 ? "s" : ""}
                               </span>
-                              {showSolosData.teams.map((t) => t.display).join(", ")}
+                              {hostRoundSolosData.teams.map((t) => t.display).join(", ")}
                             </div>
                           )}
-                          {showSocialsData.count > 0 && (
+                          {hostRoundSocialsData.count > 0 && (
                             <div style={{ fontSize: "1rem", fontFamily: tokens.font.body, color: "#ccc" }}>
                               <span style={{ color: colors.accent, fontWeight: 700, marginRight: ".35rem" }}>
-                                {showSocialsData.count} social{showSocialsData.count !== 1 ? "s" : ""}
+                                {hostRoundSocialsData.count} social{hostRoundSocialsData.count !== 1 ? "s" : ""}
                               </span>
-                              #{showSocialsData.questionLabels.join(", #")}
+                              #{hostRoundSocialsData.questionLabels.join(", #")}
                             </div>
                           )}
                         </div>
