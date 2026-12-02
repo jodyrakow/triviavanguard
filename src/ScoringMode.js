@@ -314,6 +314,43 @@ export default function ScoringMode({
   const [bonusEntryOpen, setBonusEntryOpen] = useState(false);
   const [newTeamLeague, setNewTeamLeague] = useState(false);
   const [showGridAnswers, setShowGridAnswers] = useState(false);
+  const answerScrollRef = useRef(null);
+  const answerOffsetRef = useRef(0);
+  const syncAnswerScroll = useCallback((offset) => {
+    answerOffsetRef.current = offset;
+    answerScrollRef.current?.closest("table")?.querySelectorAll("[data-grid-answer-track]").forEach(el => {
+      el.style.transform = `translateX(-${offset}px)`;
+    });
+  }, []);
+  useEffect(() => {
+    if (!showGridAnswers) { answerOffsetRef.current = 0; return; }
+    const bar = answerScrollRef.current;
+    const table = bar?.closest("table");
+    if (!bar || !table) return;
+    const update = () => {
+      const tracks = [...table.querySelectorAll("[data-grid-answer-track]")];
+      const max = Math.max(0, ...tracks.map(el => el.offsetWidth - el.parentElement.clientWidth));
+      const spacer = bar.firstElementChild;
+      if (spacer) spacer.style.width = `${bar.clientWidth + max}px`;
+      bar.scrollLeft = Math.min(answerOffsetRef.current, max);
+      syncAnswerScroll(bar.scrollLeft);
+    };
+    const wheel = (e) => {
+      if (!e.target.closest("[data-grid-answer-cell]")) return;
+      const delta = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+      if (!delta || bar.scrollWidth <= bar.clientWidth) return;
+      e.preventDefault();
+      bar.scrollLeft += delta * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bar.clientWidth : 1);
+      syncAnswerScroll(bar.scrollLeft);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(table);
+    table.querySelectorAll("[data-grid-answer-track]").forEach(el => observer.observe(el));
+    table.addEventListener("wheel", wheel, { passive: false });
+    return () => { observer.disconnect(); table.removeEventListener("wheel", wheel); };
+  });
+
   const [scoreDetailsTeamId, setScoreDetailsTeamId] = useState(null);
   const [scoreDetailsPosition, setScoreDetailsPosition] = useState({ top: 0, left: 0 });
   const openScoreDetails = (id, element) => {
@@ -1404,8 +1441,8 @@ export default function ScoringMode({
       background: "#fff",
       textAlign: "center",
       minWidth: COL_Q_WIDTH,
-      width: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
-      maxWidth: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
+      width: showGridAnswers ? "calc(25.5ch + 2rem)" : COL_Q_WIDTH,
+      maxWidth: showGridAnswers ? "calc(25.5ch + 2rem)" : COL_Q_WIDTH,
       whiteSpace: "nowrap",
       boxShadow: "2px 2px 4px rgba(0,0,0,0.1)", // Shadow on both axes
     },
@@ -1416,8 +1453,8 @@ export default function ScoringMode({
       background: "#fff",
       textAlign: "center",
       minWidth: COL_Q_WIDTH,
-      width: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
-      maxWidth: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
+      width: showGridAnswers ? "calc(25.5ch + 2rem)" : COL_Q_WIDTH,
+      maxWidth: showGridAnswers ? "calc(25.5ch + 2rem)" : COL_Q_WIDTH,
       whiteSpace: "nowrap",
       boxShadow: "2px 0 4px rgba(0,0,0,0.05)", // Subtle shadow
     },
@@ -1721,6 +1758,7 @@ export default function ScoringMode({
                 }}
               >
                 Q#
+                {showGridAnswers && <div ref={answerScrollRef} onScroll={e => syncAnswerScroll(e.currentTarget.scrollLeft)} aria-label="Scroll all answers horizontally" style={{ width: "100%", height: 12, overflowX: "scroll", overflowY: "hidden", scrollbarWidth: "thin" }}><div style={{ height: 1 }} /></div>}
               </th>
               {renderTeams.map((t) => (
                 <th
@@ -1850,6 +1888,7 @@ export default function ScoringMode({
             {questions.map((q, qi) => (
               <tr key={q.showQuestionId}>
                 <td
+                  data-grid-answer-cell={showGridAnswers ? "" : undefined}
                   style={{
                     padding: "0.35rem",
                     ...sticky.qNumTd,
@@ -1857,8 +1896,8 @@ export default function ScoringMode({
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: showGridAnswers ? "flex-start" : "center", gap: ".55rem", whiteSpace: "nowrap", minWidth: 0, width: "100%", overflow: "hidden" }}>
-                    <strong style={{ flexShrink: 0 }}>{q.order}</strong>
-                    {showGridAnswers && q.answer && <div title={q.answer} style={{ flex: "0 1 30ch", width: "30ch", maxWidth: "30ch", minWidth: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "thin", overscrollBehaviorX: "contain", fontSize: ".85rem", fontWeight: 400, color: theme.dark, whiteSpace: "nowrap" }}><span style={{ display: "inline-block", whiteSpace: "nowrap" }}>{q.answer}</span></div>}
+                    <strong style={{ flexShrink: 0, ...(showGridAnswers ? { width: "1.25rem", textAlign: "left" } : {}) }}>{q.order}</strong>
+                    {showGridAnswers && q.answer && <div title={q.answer} style={{ flex: "1 1 0", minWidth: 0, overflow: "hidden", textAlign: "left", fontSize: ".85rem", fontWeight: 400, color: theme.dark, whiteSpace: "nowrap" }}><span data-grid-answer-track style={{ display: "block", width: "max-content", minWidth: "100%", whiteSpace: "nowrap" }}>{q.answer}</span></div>}
                   </div>
                 </td>
 
