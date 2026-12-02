@@ -1404,7 +1404,8 @@ export default function ScoringMode({
       background: "#fff",
       textAlign: "center",
       minWidth: COL_Q_WIDTH,
-      width: showGridAnswers ? "max-content" : COL_Q_WIDTH,
+      width: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
+      maxWidth: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
       whiteSpace: "nowrap",
       boxShadow: "2px 2px 4px rgba(0,0,0,0.1)", // Shadow on both axes
     },
@@ -1415,7 +1416,8 @@ export default function ScoringMode({
       background: "#fff",
       textAlign: "center",
       minWidth: COL_Q_WIDTH,
-      width: showGridAnswers ? "max-content" : COL_Q_WIDTH,
+      width: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
+      maxWidth: showGridAnswers ? "calc(30ch + 3rem)" : COL_Q_WIDTH,
       whiteSpace: "nowrap",
       boxShadow: "2px 0 4px rgba(0,0,0,0.05)", // Subtle shadow
     },
@@ -1705,7 +1707,7 @@ export default function ScoringMode({
           style={{
             width: "auto",
             borderCollapse: "separate",
-            tableLayout: showGridAnswers ? "auto" : "fixed",
+            tableLayout: "fixed",
             borderSpacing: 0,
           }}
         >
@@ -1854,9 +1856,9 @@ export default function ScoringMode({
                     borderBottom: thinRowBorder,
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: showGridAnswers ? "flex-start" : "center", gap: ".55rem", whiteSpace: "nowrap", minWidth: showGridAnswers ? "max-content" : "100%" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: showGridAnswers ? "flex-start" : "center", gap: ".55rem", whiteSpace: "nowrap", minWidth: 0, width: "100%", overflow: "hidden" }}>
                     <strong style={{ flexShrink: 0 }}>{q.order}</strong>
-                    {showGridAnswers && q.answer && <span title={q.answer} style={{ display: "block", maxWidth: "30ch", minWidth: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "thin", overscrollBehaviorX: "contain", fontSize: ".85rem", fontWeight: 400, color: theme.dark, whiteSpace: "nowrap" }}>{q.answer}</span>}
+                    {showGridAnswers && q.answer && <div title={q.answer} style={{ flex: "0 1 30ch", width: "30ch", maxWidth: "30ch", minWidth: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "thin", overscrollBehaviorX: "contain", fontSize: ".85rem", fontWeight: 400, color: theme.dark, whiteSpace: "nowrap" }}><span style={{ display: "inline-block", whiteSpace: "nowrap" }}>{q.answer}</span></div>}
                   </div>
                 </td>
 
