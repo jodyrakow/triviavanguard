@@ -3832,7 +3832,7 @@ export default function App() {
                     }}
                     style={{ background: colors.accent, color: "#fff", border: "none", borderRadius: 4, padding: ".5rem .75rem", fontWeight: 800, fontFamily: tokens.font.body, fontSize: "1rem", cursor: "pointer", flexShrink: 0, width: "100%" }}
                   >
-                    {liveDisplayState.content.fullScreenImage ? "RESTORE QUESTION" : "FULL-SCREEN IMAGE"}
+                    {liveDisplayState.content.fullScreenImage ? "RESTORE QUESTION" : "MAKE IMAGE FULL-SCREEN"}
                   </button>
                 )}
                 {/* Preview cell — flex:1, height measured by ResizeObserver to drive previewW */}
