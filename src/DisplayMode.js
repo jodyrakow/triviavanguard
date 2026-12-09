@@ -130,7 +130,7 @@ export default function DisplayMode() {
   if (fullScreenImageUrl) {
     return (
       <div style={{ position: "fixed", inset: 0, background: "#000", overflow: "hidden" }}>
-        <img src={fullScreenImageUrl} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "fill" }} />
+        <img src={fullScreenImageUrl} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }} />
       </div>
     );
   }
