@@ -305,7 +305,12 @@ export default function App() {
   const [navImageIndex, setNavImageIndex] = useState(0); // current image index when cycling
   const [navAudioIndex, setNavAudioIndex] = useState(0); // current audio index when cycling
   const [navGoToInput, setNavGoToInput] = useState(""); // "go to" input value
-  const [liveDisplayState, setLiveDisplayState] = useState(null); // what's currently on the display (from Supabase)
+  const [liveDisplayState, setLiveDisplayStateValue] = useState(null);
+  const liveDisplayStateRef = useRef(null);
+  const setLiveDisplayState = (state) => {
+    liveDisplayStateRef.current = state;
+    setLiveDisplayStateValue(state);
+  }; // what's currently on the display (from Supabase)
   const [remoteAudioStatus, setRemoteAudioStatus] = useState(null); // { playing, hostName } from another host
   const [gridOnRight, setGridOnRight] = useState(() => localStorage.getItem("tv_gridOnRight") !== "false");
   const sharedAudioRef = useRef(null);
@@ -530,6 +535,15 @@ export default function App() {
   // older splash write to finish after the first question write.
   const displayWriteQueueRef = useRef(Promise.resolve());
     const sendToDisplay = (type, data) => {
+    // Persist image navigation with the question so toggling and reconnecting
+    // retain the exact image currently displayed.
+    if (type === "updateInlineImageIndex") {
+      const current = liveDisplayStateRef.current;
+      if (current?.type === "question" && current.content?.inlineImages?.[data.currentIndex]?.url) {
+        type = "question";
+        data = { ...current.content, currentInlineImageIndex: data.currentIndex };
+      }
+    }
     const payload = { type, content: data };
 
     // Update local live display state immediately (like scoring_cells optimistic update)
@@ -3806,6 +3820,21 @@ export default function App() {
                     </div>
                   );
                 })()}
+                {liveDisplayState?.type === "question" &&
+                  liveDisplayState.content?.inlineImages?.[liveDisplayState.content.currentInlineImageIndex ?? 0]?.url && (
+                  <button
+                    type="button"
+                    aria-pressed={!!liveDisplayState.content.fullScreenImage}
+                    onClick={() => {
+                      const current = liveDisplayStateRef.current;
+                      if (current?.type !== "question" || !current.content?.inlineImages?.[current.content.currentInlineImageIndex ?? 0]?.url) return;
+                      sendToDisplay("question", { ...current.content, fullScreenImage: !current.content.fullScreenImage });
+                    }}
+                    style={{ background: colors.accent, color: "#fff", border: "none", borderRadius: 4, padding: ".5rem .75rem", fontWeight: 800, fontFamily: tokens.font.body, fontSize: "1rem", cursor: "pointer", flexShrink: 0, width: "100%" }}
+                  >
+                    {liveDisplayState.content.fullScreenImage ? "RESTORE QUESTION" : "FULL-SCREEN IMAGE"}
+                  </button>
+                )}
                 {/* Preview cell — flex:1, height measured by ResizeObserver to drive previewW */}
                 <div ref={previewRowRef} style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
                   <div

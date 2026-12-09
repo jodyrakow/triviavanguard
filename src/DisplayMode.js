@@ -122,6 +122,19 @@ export default function DisplayMode() {
     };
   }, [urlVenueShowId, urlHostId, urlHostName]);
 
+  // Full-screen is a presentation-only override. Keep the normal question
+  // payload and all other display state intact for immediate restoration.
+  const fullScreenImageUrl = displayState.type === "question" && displayState.content?.fullScreenImage
+    ? displayState.content.inlineImages?.[inlineImageIndex]?.url
+    : null;
+  if (fullScreenImageUrl) {
+    return (
+      <div style={{ position: "fixed", inset: 0, background: "#000", overflow: "hidden" }}>
+        <img src={fullScreenImageUrl} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "fill" }} />
+      </div>
+    );
+  }
+
   const displayContent = (
     <div
       style={{
