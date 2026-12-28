@@ -30,3 +30,8 @@ Read-only environment discovery performed. No application tests run. Only the au
 - Deferred: post-audience event closeout, final scores/placings publication destination (Airtable only if separately approved), host feedback, audit and correction workflow.
 - See [host access and event closeout design record](docs/decisions/host-access-and-event-closeout.md). Next: discuss identity/role model, precise permissions, state transitions and acceptance tests before authentication/schema implementation.
 - Documentation-only change; no code, infrastructure or production modifications; no application tests run.
+
+## Design progress — 2026-12-28
+- Creative Studio is an approved design direction for administrators: knowledge discovery and creative media preparation, with no migration decision.
+- Explore Canva Autofill versus native handout generation using a representative copy of an existing template; investigate authorized audio clip preparation. See [Creative Studio design record](docs/decisions/creative-studio.md).
+- Proposed proof of concept only; no implementation, integration or testing performed. Existing infrastructure and source records remain untouched.
