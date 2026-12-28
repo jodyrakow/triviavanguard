@@ -25,3 +25,10 @@ Date: 2026-12-28. Design direction approved by user; implementation proposals un
 - Explore read-only copy of factoid/question sample in isolated environment for search evaluation, subject to approval.
 - Keep creative tools separate from live production reliability and host release controls.
 - No code, schema, existing infrastructure, Canva designs, or source Airtable records changed by this decision.
+
+## Canva proof of concept — 2026-12-28
+- User confirmed Canva Pro and manually labeled a separate test design (DAHfByi1WcY). Dataset verified: category_title, category_description, image_A through image_J. Original brand template EAHEaEbPLVg was not edited.
+- Uploaded ten synthetic lettered test PNGs with varied aspect ratios. Canva connector Autofill succeeded with update_in_place=false, creating design DAHfB2hKx3o: https://www.canva.com/d/xyx8sH2awhRWZFU .
+- Read-back verified exact A–J asset-to-field mapping, both populated text fields, preserved fixed letter groups and frame geometry/rotation. Crop metadata indicates cropping of mixed-aspect-ratio assets; actual visual crop, title/description fit, PDF export and print quality require review. Ten test assets remain in Canva uploads.
+- This verifies connector-level autofill on a separate regular design, not the complete NextGen runtime integration, API access/licensing for an independent app, or all existing templates. No implementation commitment or new subscription authorized. Next: user visual review, actual representative handout and PDF test, then evaluate runtime integration and template onboarding.
+- No Rebuild, Netlify, Supabase or Airtable changes.
