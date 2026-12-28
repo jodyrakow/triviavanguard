@@ -32,3 +32,7 @@ Date: 2026-12-28. Design direction approved by user; implementation proposals un
 - Read-back verified exact A–J asset-to-field mapping, both populated text fields, preserved fixed letter groups and frame geometry/rotation. Crop metadata indicates cropping of mixed-aspect-ratio assets; actual visual crop, title/description fit, PDF export and print quality require review. Ten test assets remain in Canva uploads.
 - This verifies connector-level autofill on a separate regular design, not the complete NextGen runtime integration, API access/licensing for an independent app, or all existing templates. No implementation commitment or new subscription authorized. Next: user visual review, actual representative handout and PDF test, then evaluate runtime integration and template onboarding.
 - No Rebuild, Netlify, Supabase or Airtable changes.
+
+## Representative handout test — 2026-12-28
+- User supplied 20 real portrait JPEGs; split into two groups of ten using subjective familiarity, age, gender and profession balance. Uploaded only the selected ten into Canva and created a new design using the same verified test-template dataset (update_in_place=false). Autofill reported success; saved text and A–J labels read back, one portrait page 816 × 1056. Original template unchanged. Unreleased category title, answer key and design link deliberately omitted from project documentation.
+- Visual cropping and print/PDF review remain pending; NextGen runtime integration is still unimplemented. No Rebuild, Netlify, Supabase or Airtable writes.
