@@ -34,4 +34,4 @@ Read-only environment discovery performed. No application tests run. Only the au
 ## Design progress — 2026-12-28
 - Creative Studio is an approved design direction for administrators: knowledge discovery and creative media preparation, with no migration decision.
 - Explore Canva Autofill versus native handout generation using a representative copy of an existing template; investigate authorized audio clip preparation. See [Creative Studio design record](docs/decisions/creative-studio.md).
-- Proposed proof of concept only; no implementation, integration or testing performed. Existing infrastructure and source records remain untouched.
+- Canva connector proof of concept passed: two text fields and ten image fields populated in a new design; original brand template untouched. Visual crop/text fit and print/PDF export still pending. No NextGen runtime implementation or independent API access validated. Next: review populated proof of concept and test a representative handout. Existing infrastructure and source records remain untouched.
